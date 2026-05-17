@@ -1,6 +1,13 @@
 # Course Management System API
 
+**Developer:** Mohammad Tawhidul Islam  
+**Batch:** MERN Batch - 14  
+**Email:** iamtawhidkhan@gmail.com  
+
+---
+
 A secure Node.js & Express REST API for managing online courses with MongoDB integration.
+
 
 ## 🚀 Features
 - **JWT & Cookie Authentication**: Secure login flow using `jsonwebtoken` and `cookie-parser`.
