@@ -8,16 +8,16 @@ const {
     deleteCourse 
 } = require('../controllers/courseController');
 
-// Import the protection middleware
 const { protect } = require('../middleware/authMiddleware');
 
-// Public Routes (Anyone can see courses)
-router.get('/', getCourses);
-router.get('/:id', getCourse);
+// Move 'protect' to ALL routes to ensure full security
+router.route('/')
+    .get(protect, getCourses)
+    .post(protect, createCourse);
 
-// Protected Routes (Must be logged in to change data)
-router.post('/', protect, createCourse);
-router.put('/:id', protect, updateCourse);
-router.delete('/:id', protect, deleteCourse);
+router.route('/:id')
+    .get(protect, getCourse)
+    .put(protect, updateCourse)
+    .delete(protect, deleteCourse);
 
 module.exports = router;
